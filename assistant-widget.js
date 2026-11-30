@@ -25,6 +25,7 @@
     italianSealCatalog.forEach(i => push(i.name, "أويل سيل إيطالي", i.name));
     taiwanSealCatalog.forEach(i => push(i.name, "أويل سيل تايواني", i.name));
     couplingCatalog.forEach(i => push(i.name, "كبالنج", i.name));
+    if (typeof oringCatalog !== "undefined") oringCatalog.forEach(i => push(i.name, "أورينج", i.name));
     return out;
   }
 
