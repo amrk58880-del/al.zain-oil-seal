@@ -622,14 +622,14 @@
 }
 
 /* التابلت */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {   /* كان 900px */
   .products-section .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
 
 /* الموبايل */
-@media (max-width: 600px) {
+@media (max-width: 800px) {    /* كان 600px */
   .products-section .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
@@ -1481,4 +1481,54 @@ header.site-header .header-credit-photo { width: 26px !important; height: 26px !
 
 .contact-strip .contact-card.contact-gmail::after {
   background: #EA4335 !important;
+}
+/* ===== زر العودة للأعلى (أيقونة) ===== */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #101C2C;
+  box-shadow: 0 6px 20px #0008;
+  z-index: 45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, background .3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  .back-to-top { right: 14px; bottom: 18px; width: 46px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
 }
