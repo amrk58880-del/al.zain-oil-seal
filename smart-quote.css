@@ -90,3 +90,5 @@
 .products-section{overflow:visible !important}
 .search-box{position:relative !important}
 .sq-suggest{z-index:9999 !important}
+.sq-fab{bottom:164px}
+@media(max-width:600px){.sq-fab{bottom:142px}}
