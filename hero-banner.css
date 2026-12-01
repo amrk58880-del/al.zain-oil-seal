@@ -452,3 +452,59 @@
   width:7px;height:7px;background:#E8B830;box-shadow:0 0 10px rgba(232,184,48,.7);
   pointer-events:none;
 }
+/* ===== بيانات التواصل على الفون: تصميم لوحات ===== */
+@media(max-width:600px){
+  .contact-strip{padding:34px 5% !important;gap:18px !important}
+  .contact-intro h2{font-size:18px !important;line-height:1.7 !important}
+
+  .contact-strip .contact-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;
+  }
+
+  /* الإيميل: صف عريض */
+  .contact-strip .contact-gmail{grid-column:1 / -1}
+
+  /* واتساب وفيسبوك: بلاطات رأسية */
+  .contact-strip .contact-wa,
+  .contact-strip .contact-fb{
+    flex-direction:column !important;justify-content:center;text-align:center;
+    gap:8px !important;padding:16px 8px !important;
+  }
+  .contact-strip .contact-wa .contact-txt,
+  .contact-strip .contact-fb .contact-txt{align-items:center}
+  .contact-strip .contact-wa .contact-txt strong,
+  .contact-strip .contact-fb .contact-txt strong{text-align:center}
+  .contact-strip .contact-wa .contact-ico,
+  .contact-strip .contact-fb .contact-ico{
+    flex-basis:50px !important;width:50px !important;height:50px !important;
+  }
+
+  /* الأرقام: لوحة واحدة بصفوف */
+  .contact-strip .contact-cards>.contact-card:nth-child(n+4){
+    grid-column:1 / -1;border-radius:0 !important;border-top-width:0 !important;
+    margin:0 !important;box-shadow:none !important;transform:none !important;position:relative;
+  }
+  .contact-strip .contact-cards>.contact-card:nth-child(4){
+    border-top-width:1px !important;border-radius:14px 14px 0 0 !important;margin-top:4px !important;
+  }
+  .contact-strip .contact-cards>.contact-card:last-child{border-radius:0 0 14px 14px !important}
+  .contact-strip .contact-cards>.contact-card:nth-child(n+4)::after{
+    content:"اتصال";margin-right:auto;
+    background:#E8B830;color:#1a1200;border-radius:999px;padding:4px 14px;
+    font-size:12px;font-weight:800;line-height:1.5;
+  }
+
+  /* مقاسات عامة */
+  .contact-strip .contact-card{padding:12px 14px !important;gap:12px !important;min-height:0 !important}
+  .contact-strip .contact-ico{
+    flex:0 0 40px !important;width:40px !important;height:40px !important;
+    border-radius:50% !important;padding:0 !important;
+  }
+  .contact-strip .contact-ico svg{width:22px !important;height:22px !important}
+  .contact-strip .contact-txt small{font-size:11px !important;line-height:1.4 !important}
+  .contact-strip .contact-txt strong{font-size:14px !important;line-height:1.5 !important}
+}
+
+@media(max-width:360px){
+  .contact-strip .contact-gmail .contact-txt strong{font-size:12.5px !important}
+}
