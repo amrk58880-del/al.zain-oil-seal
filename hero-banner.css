@@ -438,3 +438,17 @@
   .contact-cards{grid-template-columns:1fr}
   .contact-intro h2{font-size:19px}
 }
+/* فاصل ذهبي بين بيانات التواصل والفوتر */
+.site-footer{
+  position:relative;
+  padding-top:34px !important;
+  background:
+    linear-gradient(90deg,transparent,rgba(232,184,48,.75),transparent)
+    top center / min(70%,720px) 1px no-repeat;
+}
+/* نقطة صغيرة في نص الخط */
+.site-footer::before{
+  content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:7px;height:7px;background:#E8B830;box-shadow:0 0 10px rgba(232,184,48,.7);
+  pointer-events:none;
+}
