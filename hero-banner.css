@@ -452,7 +452,7 @@
   width:7px;height:7px;background:#E8B830;box-shadow:0 0 10px rgba(232,184,48,.7);
   pointer-events:none;
 }
-/* ===== بيانات التواصل على الفون: تصميم لوحات ===== */
+/* ===== بيانات التواصل على الفون: كروت منفصلة ===== */
 @media(max-width:600px){
   .contact-strip{padding:34px 5% !important;gap:18px !important}
   .contact-intro h2{font-size:18px !important;line-height:1.7 !important}
@@ -461,10 +461,11 @@
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;
   }
 
-  /* الإيميل: صف عريض */
-  .contact-strip .contact-gmail{grid-column:1 / -1}
+  /* الإيميل والأرقام: كروت بعرض كامل */
+  .contact-strip .contact-gmail,
+  .contact-strip .contact-cards>.contact-card:nth-child(n+4){grid-column:1 / -1}
 
-  /* واتساب وفيسبوك: بلاطات رأسية */
+  /* واتساب وفيسبوك: بلاطات رأسية جنب بعض */
   .contact-strip .contact-wa,
   .contact-strip .contact-fb{
     flex-direction:column !important;justify-content:center;text-align:center;
@@ -479,15 +480,7 @@
     flex-basis:50px !important;width:50px !important;height:50px !important;
   }
 
-  /* الأرقام: لوحة واحدة بصفوف */
-  .contact-strip .contact-cards>.contact-card:nth-child(n+4){
-    grid-column:1 / -1;border-radius:0 !important;border-top-width:0 !important;
-    margin:0 !important;box-shadow:none !important;transform:none !important;position:relative;
-  }
-  .contact-strip .contact-cards>.contact-card:nth-child(4){
-    border-top-width:1px !important;border-radius:14px 14px 0 0 !important;margin-top:4px !important;
-  }
-  .contact-strip .contact-cards>.contact-card:last-child{border-radius:0 0 14px 14px !important}
+  /* زر "اتصال" الذهبي على كروت الأرقام */
   .contact-strip .contact-cards>.contact-card:nth-child(n+4)::after{
     content:"اتصال";margin-right:auto;
     background:#E8B830;color:#1a1200;border-radius:999px;padding:4px 14px;
