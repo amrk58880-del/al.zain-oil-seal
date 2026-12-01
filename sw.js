@@ -1,7 +1,7 @@
 /* AL ZAIN - Service Worker
    مكانه: نفس فولدر index.html (الجذر) عشان يغطي الموقع كله
    غيّر رقم VERSION مع كل نشر كبير */
-const VERSION = "alzain-v4";
+const VERSION = "alzain-v5";
 const STATIC = VERSION + "-static";
 
 const CORE = [
