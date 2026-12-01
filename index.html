@@ -459,11 +459,11 @@
 
   </div>
 
+
+</footer>
  <a href="#home" class="back-to-top" id="backToTop" aria-label="العودة للأعلى" title="العودة للأعلى">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </a>
-
-</footer>
 
   <div class="modal-backdrop" id="cartBackdrop" hidden>
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
@@ -499,12 +499,22 @@
       </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="sizes.js"></script>
+<script src="sizes.js"></script>
 <script src="script.js"></script>
-  <script src="orings.js"></script>
-  <script src="viton-catalog.js"></script>
+<script src="orings.js"></script>
+<script src="viton-catalog.js"></script>
 <script src="smart-quote.js?v=3"></script>
 <script src="assistant-widget.js"></script>
 <script src="pwa.js"></script>
+  <script>
+    /* زر العودة للأعلى: يظهر بعد النزول 400px */
+    (function () {
+      var b = document.getElementById("backToTop");
+      if (!b) return;
+      function t() { b.classList.toggle("show", window.scrollY > 400); }
+      window.addEventListener("scroll", t, { passive: true });
+      t();
+    })();
+  </script>
 </body>
 </html>
