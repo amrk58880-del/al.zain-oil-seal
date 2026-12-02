@@ -18,6 +18,7 @@ const CORE = [
   "/smart-quote.js",
   "/assistant-widget.js",
   "/pwa.js",
+  "/lang.js",
   "/manifest.webmanifest"
 ];
 
