@@ -1576,7 +1576,7 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   border: 1px solid rgba(214, 173, 87, .6);
   background: rgba(214, 173, 87, .1);
   color: var(--gold-light);
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
