@@ -1564,3 +1564,50 @@ html body .contact-strip .contact-cards .contact-card:focus-visible::after {
 html body .contact-strip .contact-cards .contact-wa::after    { background: #25d366 !important; }
 html body .contact-strip .contact-cards .contact-fb::after    { background: #1877F2 !important; }
 html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4335 !important; }
+/* ===== شارة "اتصال" على كروت الأرقام ===== */
+.contact-strip .contact-card .contact-cta {
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 173, 87, .6);
+  background: rgba(214, 173, 87, .1);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+}
+
+.contact-strip .contact-card .contact-cta::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.contact-strip .contact-card:hover .contact-cta,
+.contact-strip .contact-card:focus-visible .contact-cta {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #101C2C;
+  transform: scale(1.05);
+}
+
+/* الرقم أكبر وأوضح */
+.contact-strip .contact-card .contact-txt strong[dir="ltr"] {
+  font-size: 18px;
+  letter-spacing: .6px;
+}
+
+/* موبايل: الشارة أصغر عشان الرقم ياخد مساحته */
+@media (max-width: 600px) {
+  .contact-strip .contact-card .contact-cta { padding: 6px 12px; font-size: 12px; }
+  .contact-strip .contact-card .contact-txt strong[dir="ltr"] { font-size: 16px; }
+}
