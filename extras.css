@@ -1577,7 +1577,7 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   background: rgba(214, 173, 87, .1);
   color: var(--gold-light);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
   transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
@@ -1602,7 +1602,7 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
 
 /* الرقم أكبر وأوضح */
 .contact-strip .contact-card .contact-txt strong[dir="ltr"] {
-  font-size: 18px;
+  font-size: 15px;
   letter-spacing: .6px;
 }
 
