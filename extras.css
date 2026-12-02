@@ -1570,7 +1570,7 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(214, 173, 87, .6);
