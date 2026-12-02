@@ -1532,3 +1532,35 @@ header.site-header .header-credit-photo { width: 26px !important; height: 26px !
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; }
 }
+/* ===== إصلاح نهائي لـ ::after على كروت التواصل ===== */
+html body .contact-strip .contact-cards .contact-card::after {
+  content: "" !important;
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 3px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  background: linear-gradient(270deg, var(--gold), var(--gold-light)) !important;
+  transition: width .35s ease;
+}
+
+html body .contact-strip .contact-cards .contact-card:hover::after,
+html body .contact-strip .contact-cards .contact-card:focus-visible::after {
+  width: 100% !important;
+}
+
+html body .contact-strip .contact-cards .contact-wa::after    { background: #25d366 !important; }
+html body .contact-strip .contact-cards .contact-fb::after    { background: #1877F2 !important; }
+html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4335 !important; }
