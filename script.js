@@ -35,9 +35,6 @@ const categories = [
   { id: "petroleum", label: "قطع غيار البترول" },
 ];
   
-];
-
-
 
 const products = [
   {id:1,name:"أويل سيل",category:"oil-seal",categoryLabel:"أويل سيل",description:"مانع تسرب للاستخدامات الميكانيكية والصناعية.",size:"مقاسات متعددة",price:85,image:"./Al-Zain%20Oil%20Seal/image/اويل سيلات.png",tag:"الأكثر طلبًا"},
