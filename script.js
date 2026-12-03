@@ -31,6 +31,9 @@ const categories = [
   { id: "Air-Seals", label: "كاوتشات بستم هواء" },
   { id: "Chains", label: "سلاسل نقل الحركة" },
   { id: "Gears", label: "تروس" },
+  { id: "petroleum", label: "قطع غيار البترول" },
+];
+  
 ];
 
 
@@ -62,6 +65,12 @@ const products = [
   {id:24,name:"سلاسل نقل الحركة",category:"Chains",categoryLabel:"سلاسل",description:"سلاسل معدنية صناعية لنقل الحركة.",size:"مقاسات متعددة",price:null,image:"./Al-Zain%20Oil%20Seal/image/industrial-chains.jpg",tag:""},
   {id:25,name:"تروس",category:"Gears",categoryLabel:"تروس",description:"تروس مسننة لنقل الحركة والاستخدامات الصناعية.",size:"مقاسات متعددة",price:null,image:"./Al-Zain%20Oil%20Seal/image/sprockets.jpg",tag:""},
   {id:26,name:"1/2 عقلة",category:"Chains",categoryLabel:"سلاسل",description:"نصف عقلة جنزير 1/2 Offset Link لتوصيل وضبط أطوال سلاسل نقل الحركة.",size:"مقاس 1/2 بوصة",price:null,image:"./Al-Zain%20Oil%20Seal/image/offset-link.jpg",tag:""},
+  {id:27,name:"وصلات الأنابيب والملحقات",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"كوعات وتيهات وفلنجات ومختزلات وأغطية أنابيب للاستخدامات البترولية والصناعية.",size:"حسب القطر والسمك",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-pipe-fittings.png",tag:""},
+  {id:28,name:"أنابيب خطوط وغلاف (API 5L)",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"أنابيب الخطوط API Line Pipes وأنابيب الغلاف والأنابيب الداخلية Casing & Tubing.",size:"حسب القطر والطول",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-line-casing-pipes.png",tag:""},
+  {id:29,name:"أنابيب فولاذية وأنابيب حفر",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"أنابيب فولاذية بدون لحام Seamless وأنابيب الحفر Drilling Pipes.",size:"حسب القطر والطول",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-drilling-pipes.png",tag:""},
+  {id:30,name:"قطع غيار الحفر",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"قطع مضخة الطين، المكابس والأسطوانات، صمامات المضخة، قطع نهاية الضخ ومكونات معدات الحفر.",size:"حسب الموديل",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-drilling-parts.png",tag:""},
+  {id:31,name:"وصلات البترول",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"فلنجات، كوعات وتيات، مخفضات، وصلات لولبية، ووصلات الضغط العالي.",size:"حسب القطر والضغط",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-fittings.png",tag:""},
+  {id:32,name:"صمامات البترول",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"محابس بوابة وكروية وفراشة، صمامات عدم الرجوع، وصمامات عالية الضغط.",size:"حسب القطر والضغط",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-valves.png",tag:""},
 ];
 
 
