@@ -72,7 +72,7 @@ const products = [
   {id:30,name:"قطع غيار الحفر",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"قطع مضخة الطين، المكابس والأسطوانات، صمامات المضخة، قطع نهاية الضخ ومكونات معدات الحفر.",size:"حسب الموديل",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-drilling-parts.png",tag:""},
   {id:31,name:"وصلات البترول",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"فلنجات، كوعات وتيات، مخفضات، وصلات لولبية، ووصلات الضغط العالي.",size:"حسب القطر والضغط",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-fittings.png",tag:""},
   {id:32,name:"صمامات البترول",category:"petroleum",categoryLabel:"قطع غيار البترول",description:"محابس بوابة وكروية وفراشة، صمامات عدم الرجوع، وصمامات عالية الضغط.",size:"حسب القطر والضغط",price:null,image:"./Al-Zain%20Oil%20Seal/image/petro-valves.png",tag:""},
-    {id:33,name:"حلول الإحكام الصناعية",category:"sealing-solutions",categoryLabel:"حلول الإحكام",description:"أختام الزيت، حلقات مطاطية O-Rings، جوانات، أختام ميكانيكية وأطقم إحكام بمقاسات متعددة.",size:"مقاسات متعددة",price:null,image:"./Al-Zain%20Oil%20Seal/image/sealing-solutions.png",tag:""},
+  {id:33,name:"حلول الإحكام الصناعية",category:"sealing-solutions",categoryLabel:"حلول الإحكام",description:"أختام الزيت، حلقات مطاطية O-Rings، جوانات، أختام ميكانيكية وأطقم إحكام بمقاسات متعددة.",size:"مقاسات متعددة",price:null,image:"./Al-Zain%20Oil%20Seal/image/sealing-solutions.png",tag:""},
 ];
 
 
