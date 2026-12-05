@@ -1,6 +1,8 @@
 /* =========================================================
    AL ZAIN - تبديل اللغة (عربي / English)
    بيترجم الموقع تلقائيًا من قاموس، من غير ما تعدّل الـ HTML.
+   أي نص جديد مش موجود في القاموس (زي منتج جديد) بيترجم تلقائيًا
+   بالذكاء الاصطناعي عن طريق /api/translate ويتخزّن في المتصفح.
    يتحمّل آخر ملف JS (بعد pwa.js).
    لإضافة/تصحيح ترجمة: عدّل القاموس DICT أو قائمة WORDS تحت.
 ========================================================= */
@@ -261,6 +263,62 @@
     return out;
   }
 
+  /* ---------- ترجمة تلقائية بالذكاء الاصطناعي للنصوص الجديدة ---------- */
+  const AUTO_URL = "/api/translate";
+  const CACHE_KEY = "alzainAutoTr1";
+  const AUTO_BATCH = 40;      /* عدد النصوص في الطلب الواحد */
+  const AUTO_MAX = 150;       /* أقصى عدد نصوص جديدة في الزيارة الواحدة (لحماية رصيدك) */
+  let autoCache = {};
+  try { autoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {}; } catch (e) { autoCache = {}; }
+  const autoPending = new Set();
+  const autoFailed = new Set();
+  let autoSent = 0, autoTimer = null, autoBusy = false;
+
+  function saveAutoCache() {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(autoCache)); } catch (e) {}
+  }
+
+  function queueAuto(core) {
+    if (autoCache[core] || autoFailed.has(core) || autoPending.has(core)) return;
+    if (core.length > 300 || location.protocol === "file:") return;
+    if (autoSent + autoPending.size >= AUTO_MAX) return;
+    autoPending.add(core);
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(flushAuto, 500);
+  }
+
+  async function flushAuto() {
+    if (autoBusy || !autoPending.size) return;
+    autoBusy = true;
+    const batch = Array.from(autoPending).slice(0, AUTO_BATCH);
+    batch.forEach(x => autoPending.delete(x));
+    autoSent += batch.length;
+    let changed = false;
+    try {
+      const res = await fetch(AUTO_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texts: batch })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(data.translations) && data.translations.length === batch.length) {
+        batch.forEach((src, i) => {
+          const out = String(data.translations[i] || "").trim();
+          if (out && !AR.test(out)) { autoCache[src] = out; changed = true; }
+          else autoFailed.add(src);
+        });
+        saveAutoCache();
+      } else {
+        batch.forEach(x => autoFailed.add(x));
+      }
+    } catch (e) {
+      batch.forEach(x => autoFailed.add(x));
+    }
+    autoBusy = false;
+    if (changed && lang === "en") refreshAll();
+    if (autoPending.size) autoTimer = setTimeout(flushAuto, 500);
+  }
+
   const t = x => lookup(norm(x));
   const PATTERNS = [
     [/^تمت إضافة «(.+)» إلى السلة$/, m => "Added “" + t(m[1]) + "” to the cart"],
@@ -285,7 +343,11 @@
       const m = core.match(re);
       if (m) return fn(m);
     }
-    return words(core);
+    if (autoCache[core]) return autoCache[core];
+    const w = words(core);
+    /* لو لسه فيه عربي بعد القاموس والكلمات = نص جديد: ترجمه بالذكاء الاصطناعي */
+    if (AR.test(w)) queueAuto(core);
+    return w;
   }
 
   function translate(str) {
@@ -356,6 +418,16 @@
   }
 
   const titleAr = document.title;
+
+  /* إعادة ترجمة الصفحة كلها (بعد وصول ترجمات الذكاء الاصطناعي) */
+  function refreshAll() {
+    if (!observer) return;
+    observer.disconnect();
+    restore();
+    apply(document.body);
+    document.title = translate(titleAr);
+    observe();
+  }
 
   function startObserver() {
     if (observer) return;
