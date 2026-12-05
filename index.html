@@ -49,24 +49,21 @@
  <link rel="stylesheet" href="./smart-quote.css?v=2">
 <style>
 @media(min-width:801px){
+  /* الهيرو ياخد ارتفاع الصورة نفسها: عرض الشاشة كامل ومفيش قص */
   .hero{
     position:relative !important;overflow:hidden;isolation:isolate;
-    height:calc(100vh - 150px) !important;   /* ارتفاع البانر: الشاشة ناقص الهيدر والشريط */
-    min-height:520px !important;max-height:780px !important;
+    height:auto !important;min-height:0 !important;max-height:none !important;
+    padding:0 !important;display:block !important;
     background:#0a1730;
   }
-
-  /* الصورة تملأ الهيرو كله */
   .hero .hero-art.hero-products{
-    position:absolute !important;inset:0 !important;
-    width:100% !important;height:100% !important;
-    margin:0 !important;padding:0 !important;
-    z-index:0 !important;
+    position:relative !important;inset:auto !important;
+    width:100% !important;height:auto !important;
+    margin:0 !important;padding:0 !important;z-index:0 !important;
   }
   .hero .hero-banner-image{
-    width:100% !important;height:100% !important;max-width:none !important;
-    object-fit:contain !important;object-position:left center !important;
-    display:block;
+    display:block;width:100% !important;height:auto !important;max-width:none !important;
+    object-fit:fill !important;
   }
 
   /* تدريج غامق من اليمين عشان الكلام يبان */
@@ -79,11 +76,16 @@
       rgba(10,23,48,0) 70%);
   }
 
-  /* الكلام فوق البانر */
-  .hero .hero-grid{z-index:1;pointer-events:none}
-  .hero .hero-content{position:relative !important;z-index:2 !important}
+  /* الكلام فوق البانر على اليمين وفي نص الارتفاع */
+  .hero .hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .hero .hero-content{
+    position:absolute !important;z-index:2 !important;
+    top:50% !important;right:5% !important;left:auto !important;
+    transform:translateY(-50%) !important;
+    width:min(40vw,640px) !important;margin:0 !important;
+  }
   .hero .hero-content::before{display:none !important}
-  .hero .hero-bottom-line{position:relative;z-index:3}
+  .hero .hero-bottom-line{position:absolute;left:0;right:0;bottom:0;z-index:3}
 }
 </style>
 </head>
