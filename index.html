@@ -96,6 +96,27 @@
   .hero .hero-content::before{display:none !important}
   .hero .hero-bottom-line{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;margin:0 !important;z-index:3}
 }
+  /* لون كروت الاتصال: غيّر القيمة دي بس */
+.contact-strip .contact-cards>a[href^="tel:"]{--call:#25d366}
+
+.contact-strip .contact-cards>a[href^="tel:"]{
+  border-color:color-mix(in srgb,var(--call) 45%,transparent) !important;
+}
+.contact-strip .contact-cards>a[href^="tel:"] .contact-ico{
+  border-color:var(--call) !important;
+  background:color-mix(in srgb,var(--call) 14%,transparent) !important;
+  color:var(--call) !important;
+}
+.contact-strip .contact-cards>a[href^="tel:"] .contact-cta{
+  border-color:var(--call) !important;
+  background:color-mix(in srgb,var(--call) 12%,transparent) !important;
+  color:var(--call) !important;
+}
+.contact-strip .contact-cards>a[href^="tel:"]:hover .contact-ico,
+.contact-strip .contact-cards>a[href^="tel:"]:hover .contact-cta{
+  background:var(--call) !important;border-color:var(--call) !important;color:#101C2C !important;
+}
+html body .contact-strip .contact-cards>a[href^="tel:"]::after{background:var(--call) !important}
 </style>
 </head>
 <body>
