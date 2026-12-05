@@ -47,9 +47,14 @@
   <link rel="stylesheet" href="extras.css?v=6" />
   <link rel="stylesheet" href="hero-banner.css?v=16" />
  <link rel="stylesheet" href="./smart-quote.css?v=2">
- <style>
+<style>
 @media(min-width:801px){
-  .hero{position:relative !important;overflow:hidden;isolation:isolate}
+  .hero{
+    position:relative !important;overflow:hidden;isolation:isolate;
+    height:calc(100vh - 150px) !important;   /* ارتفاع البانر: الشاشة ناقص الهيدر والشريط */
+    min-height:520px !important;max-height:780px !important;
+    background:#0a1730;
+  }
 
   /* الصورة تملأ الهيرو كله */
   .hero .hero-art.hero-products{
@@ -60,7 +65,7 @@
   }
   .hero .hero-banner-image{
     width:100% !important;height:100% !important;max-width:none !important;
-    object-fit:cover !important;object-position:center 60% !important;
+    object-fit:contain !important;object-position:left center !important;
     display:block;
   }
 
@@ -260,7 +265,6 @@
   <button class="chip" type="button" data-category="Hydraulic-Seals">موانع تسريب هيدروليك</button>
   <button class="chip" type="button" data-category="valves">خراطيم</button>
   <button class="chip" type="button" data-category="couplings">كبالنج</button>
-  <button class="chip" type="button" data-category="petroleum">قطع غيار البترول</button>
 </div>
 
       <div class="product-grid" id="productGrid"></div>
