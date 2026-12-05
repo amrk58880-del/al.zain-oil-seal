@@ -53,13 +53,14 @@
   .hero{
     position:relative !important;overflow:hidden;isolation:isolate;
     height:auto !important;min-height:0 !important;max-height:none !important;
-    padding:0 !important;display:block !important;
+    padding:0 !important;margin-bottom:0 !important;display:block !important;
     background:#0a1730;
   }
+  .hero::before{position:absolute !important;inset:0 !important;height:auto !important;z-index:1 !important;pointer-events:none}
   .hero .hero-art.hero-products{
     position:relative !important;inset:auto !important;
-    width:100% !important;height:auto !important;
-    margin:0 !important;padding:0 !important;z-index:0 !important;
+    width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
+    margin:0 !important;padding:0 !important;z-index:0 !important;line-height:0 !important;
   }
   .hero .hero-banner-image{
     display:block;width:100% !important;height:auto !important;max-width:none !important;
@@ -77,7 +78,7 @@
   }
 
   /* الكلام فوق البانر على اليمين وفي نص الارتفاع */
-  .hero .hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .hero .hero-grid{position:absolute !important;inset:0 !important;height:auto !important;min-height:0 !important;z-index:1;pointer-events:none}
   .hero .hero-content{
     position:absolute !important;z-index:2 !important;
     top:50% !important;right:5% !important;left:auto !important;
@@ -85,7 +86,7 @@
     width:min(40vw,640px) !important;margin:0 !important;
   }
   .hero .hero-content::before{display:none !important}
-  .hero .hero-bottom-line{position:absolute;left:0;right:0;bottom:0;z-index:3}
+  .hero .hero-bottom-line{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;margin:0 !important;z-index:3}
 }
 </style>
 </head>
