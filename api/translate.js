@@ -5,7 +5,7 @@
    target: en | fr | de | tr | es | zh   (الافتراضي en)
    الرد:   { translations: ["...", "..."] } بنفس الترتيب
 ========================================================= */
-const VERSION = "translate-v2";
+const VERSION = "translate-v3";
 
 const LANGS = {
   en: "English",
@@ -28,12 +28,13 @@ const GLOSSARY = {
 
 const hits = new Map();
 
+/* 60 طلب في الدقيقة (الدفعات بقت أصغر فبتحتاج طلبات أكتر) */
 function limited(ip) {
   const now = Date.now();
   const arr = (hits.get(ip) || []).filter((t) => now - t < 60000);
   arr.push(now);
   hits.set(ip, arr);
-  return arr.length > 20;
+  return arr.length > 60;
 }
 
 const MODELS = [
@@ -74,7 +75,7 @@ async function request(apiKey, model, texts, target, fast) {
 
   const generationConfig = {
     temperature: 0.1,
-    maxOutputTokens: 4000,
+    maxOutputTokens: 8000,   /* كان 4000 - كان بيقطع الـ JSON في التركي والصيني */
     responseMimeType: "application/json"
   };
   if (fast) generationConfig.thinkingConfig = { thinkingLevel: "low" };
