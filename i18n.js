@@ -583,7 +583,7 @@ setBtn("ar");
     const h = document.documentElement;
     h.lang = lang;
     h.dir = LANGS[lang].dir;
-    btn.valuesetBtn(lang); = lang;
+   setBtn(lang);
     if (observer) observer.disconnect();
     restore();   /* نرجع للعربي الأول، وبعدين نترجم للغة الجديدة */
     if (lang !== "ar") {
