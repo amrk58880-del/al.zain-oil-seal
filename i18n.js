@@ -519,13 +519,14 @@
     'html:not([lang="ar"]) .contact-txt strong{text-align:left}',
     'html:not([lang="ar"]) .manager-message{border-right:1px solid #263B50;border-left:3px solid var(--gold)}',
     'html[lang="zh"] body{font-family:"Cairo","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif}',
-    '.lang-toggle{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;',
-    'padding:4px 10px;border:1px solid #d6ad57;border-radius:8px;background:transparent;color:#d6ad57;',
-    "font-family:'Cairo',Arial,sans-serif;font-size:13px;font-weight:800;line-height:1.6;transition:.25s;white-space:nowrap}",
-    '.lang-toggle:hover{background:#d6ad57;color:#101C2C}',
-    '.lang-toggle:hover option{color:#F7D867}',
-    '.lang-toggle option{background:#101C2C;color:#F7D867}',
-    '@media(max-width:800px){.lang-toggle{padding:4px 6px;font-size:12px}}'
+    '.lang-toggle{position:relative;display:inline-block}',
+".lang-cur{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:4px 10px;border:1px solid #d6ad57;border-radius:8px;background:transparent;color:#d6ad57;font-family:'Cairo',Arial,sans-serif;font-size:13px;font-weight:800;line-height:1.6;transition:.25s;white-space:nowrap}",
+'.lang-cur:hover{background:#d6ad57;color:#101C2C}',
+'.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;margin:0;padding:4px;list-style:none;min-width:140px;background:#101C2C;border:1px solid #d6ad57;border-radius:10px;z-index:99999;direction:ltr;box-shadow:0 8px 24px rgba(0,0,0,.4)}',
+'.lang-menu[hidden]{display:none}',
+".lang-menu li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;color:#F7D867;font-family:'Cairo',Arial,sans-serif;font-size:13px;font-weight:700;white-space:nowrap}",
+'.lang-menu li:hover{background:#d6ad57;color:#101C2C}',
+'@media(max-width:800px){.lang-cur{padding:4px 6px;font-size:12px}}'
   ];
   Object.keys(UI).forEach(l => {
     rules.push('html[lang="' + l + '"] .az-launcher::after{content:"' + UI[l][0] + '" !important}');
@@ -536,17 +537,41 @@
   document.head.appendChild(css);
 
   /* ---------- قائمة اختيار اللغة ---------- */
-  const btn = document.createElement("select");
-  btn.className = "lang-toggle";
-  btn.setAttribute("aria-label", "Language");
-  Object.keys(LANGS).forEach(c => {
-    const o = document.createElement("option");
-    o.value = c;
-    o.textContent = LANGS[c].name;
-    btn.appendChild(o);
-  });
-  btn.addEventListener("change", () => setLang(btn.value));
+  const FLAGS = { ar: "eg", en: "gb", fr: "fr", de: "de", tr: "tr", es: "es", zh: "cn" };
+const flagImg = c =>
+  '<img src="https://flagcdn.com/w40/' + FLAGS[c] + '.png" srcset="https://flagcdn.com/w80/' + FLAGS[c] +
+  '.png 2x" width="20" height="15" alt="" style="border-radius:2px;object-fit:cover;display:block">';
 
+const btn = document.createElement("div");
+btn.className = "lang-toggle";
+
+const cur = document.createElement("button");
+cur.type = "button";
+cur.className = "lang-cur";
+cur.setAttribute("aria-label", "Language");
+cur.setAttribute("aria-haspopup", "listbox");
+
+const menu = document.createElement("ul");
+menu.className = "lang-menu";
+menu.setAttribute("role", "listbox");
+menu.hidden = true;
+
+Object.keys(LANGS).forEach(c => {
+  const li = document.createElement("li");
+  li.setAttribute("role", "option");
+  li.innerHTML = flagImg(c) + "<span>" + LANGS[c].name + "</span>";
+  li.addEventListener("click", () => { menu.hidden = true; setLang(c); });
+  menu.appendChild(li);
+});
+
+cur.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; });
+document.addEventListener("click", () => { menu.hidden = true; });
+btn.append(cur, menu);
+
+function setBtn(c) {
+  cur.innerHTML = flagImg(c) + "<span>" + LANGS[c].name + "</span><span>▾</span>";
+}
+setBtn("ar");
   function mountButton() {
     const box = document.querySelector(".header-actions") || document.querySelector(".site-header");
     if (box) box.insertBefore(btn, box.firstChild);
@@ -558,7 +583,7 @@
     const h = document.documentElement;
     h.lang = lang;
     h.dir = LANGS[lang].dir;
-    btn.value = lang;
+    btn.valuesetBtn(lang); = lang;
     if (observer) observer.disconnect();
     restore();   /* نرجع للعربي الأول، وبعدين نترجم للغة الجديدة */
     if (lang !== "ar") {
@@ -577,7 +602,7 @@
     mountButton();
     let saved = "ar";
     try { saved = localStorage.getItem(KEY) || "ar"; } catch (e) {}
-    btn.value = "ar";
+    setBtn("ar");
     if (LANGS[saved] && saved !== "ar") setLang(saved, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
