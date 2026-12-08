@@ -257,32 +257,46 @@
     new RegExp("(?<![\\u0600-\\u06FF])" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\u0600-\\u06FF])", "g"), e
   ]).sort((x, y) => y[0].source.length - x[0].source.length);
 
-  function words(s) {
-    let out = s;
-    for (const [re, e] of wordRes) out = out.replace(re, e);
-    return out;
-  }
+   /* ---------- اللغات المدعومة ---------- */
+  const LANGS = {
+    ar: { name: "العربية", dir: "rtl" },
+    en: { name: "English",  dir: "ltr" },
+    fr: { name: "Français", dir: "ltr" },
+    de: { name: "Deutsch",  dir: "ltr" },
+    tr: { name: "Türkçe",   dir: "ltr" },
+    es: { name: "Español",  dir: "ltr" },
+    zh: { name: "中文",      dir: "ltr" }
+  };
+  let lang = "ar";
 
-  /* ---------- ترجمة تلقائية بالذكاء الاصطناعي للنصوص الجديدة ---------- */
+  /* ---------- ترجمة تلقائية بالذكاء الاصطناعي ---------- */
   const AUTO_URL = "/api/translate";
-  const CACHE_KEY = "alzainAutoTr1";
-  const AUTO_BATCH = 40;      /* عدد النصوص في الطلب الواحد */
-  const AUTO_MAX = 150;       /* أقصى عدد نصوص جديدة في الزيارة الواحدة (لحماية رصيدك) */
+  const CACHE_KEY = "alzainAutoTr2";
+  const AUTO_BATCH = 40;
+  const AUTO_MAX = 450;   /* أقصى عدد نصوص جديدة في الزيارة الواحدة */
   let autoCache = {};
-  try { autoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {}; } catch (e) { autoCache = {}; }
-  const autoPending = new Set();
+  try {
+    autoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {};
+    const old = JSON.parse(localStorage.getItem("alzainAutoTr1") || "null");
+    if (old && !autoCache.en) autoCache.en = old;
+  } catch (e) { autoCache = {}; }
+
+  const autoPending = new Map();   /* key -> {lang, core, src} */
   const autoFailed = new Set();
   let autoSent = 0, autoTimer = null, autoBusy = false;
+  const ck = (l, core) => l + "|" + core;
+  const getAuto = (l, core) => autoCache[l] && autoCache[l][core];
 
   function saveAutoCache() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(autoCache)); } catch (e) {}
   }
 
-  function queueAuto(core) {
-    if (autoCache[core] || autoFailed.has(core) || autoPending.has(core)) return;
+  function queueAuto(l, core, src) {
+    const k = ck(l, core);
+    if (getAuto(l, core) || autoFailed.has(k) || autoPending.has(k)) return;
     if (core.length > 300 || location.protocol === "file:") return;
     if (autoSent + autoPending.size >= AUTO_MAX) return;
-    autoPending.add(core);
+    autoPending.set(k, { lang: l, core, src: src || core });
     clearTimeout(autoTimer);
     autoTimer = setTimeout(flushAuto, 500);
   }
@@ -290,36 +304,42 @@
   async function flushAuto() {
     if (autoBusy || !autoPending.size) return;
     autoBusy = true;
-    const batch = Array.from(autoPending).slice(0, AUTO_BATCH);
-    batch.forEach(x => autoPending.delete(x));
+    const l = autoPending.values().next().value.lang;
+    const batch = [];
+    for (const v of autoPending.values()) {
+      if (v.lang === l) batch.push(v);
+      if (batch.length >= AUTO_BATCH) break;
+    }
+    batch.forEach(v => autoPending.delete(ck(v.lang, v.core)));
     autoSent += batch.length;
     let changed = false;
     try {
       const res = await fetch(AUTO_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texts: batch })
+        body: JSON.stringify({ texts: batch.map(v => v.src), target: l })
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && Array.isArray(data.translations) && data.translations.length === batch.length) {
-        batch.forEach((src, i) => {
+        batch.forEach((v, i) => {
           const out = String(data.translations[i] || "").trim();
-          if (out && !AR.test(out)) { autoCache[src] = out; changed = true; }
-          else autoFailed.add(src);
+          if (out && !AR.test(out)) {
+            (autoCache[l] = autoCache[l] || {})[v.core] = out;
+            changed = true;
+          } else autoFailed.add(ck(l, v.core));
         });
         saveAutoCache();
-      } else {
-        batch.forEach(x => autoFailed.add(x));
-      }
+      } else batch.forEach(v => autoFailed.add(ck(l, v.core)));
     } catch (e) {
-      batch.forEach(x => autoFailed.add(x));
+      batch.forEach(v => autoFailed.add(ck(l, v.core)));
     }
     autoBusy = false;
-    if (changed && lang === "en") refreshAll();
+    if (changed && lang === l) refreshAll();
     if (autoPending.size) autoTimer = setTimeout(flushAuto, 500);
   }
 
-  const t = x => lookup(norm(x));
+  /* ---------- الترجمة ---------- */
+  const t = x => lookupEn(norm(x));
   const PATTERNS = [
     [/^تمت إضافة «(.+)» إلى السلة$/, m => "Added “" + t(m[1]) + "” to the cart"],
     [/^تمت إضافة «(.+)» إلى طلب عرض السعر \((\d+)\)$/, m => "Added “" + t(m[1]) + "” to the quote request (" + m[2] + ")"],
@@ -337,17 +357,29 @@
     [/^([A-Za-z][A-Za-z &-]*) – .+$/, m => m[1]]
   ];
 
-  function lookup(core) {
+  /* الإنجليزي (القاموس + الأنماط + الكلمات) */
+  function lookupEn(core) {
     if (DICT[core]) return DICT[core];
     for (const [re, fn] of PATTERNS) {
       const m = core.match(re);
       if (m) return fn(m);
     }
-    if (autoCache[core]) return autoCache[core];
+    const c = getAuto("en", core);
+    if (c) return c;
     const w = words(core);
-    /* لو لسه فيه عربي بعد القاموس والكلمات = نص جديد: ترجمه بالذكاء الاصطناعي */
-    if (AR.test(w)) queueAuto(core);
+    if (lang === "en" && AR.test(w)) queueAuto("en", core, core);
     return w;
+  }
+
+  /* أي لغة: نبدأ من الإنجليزي ونترجمه للغة المطلوبة */
+  function lookup(core) {
+    const en = lookupEn(core);
+    if (lang === "en") return en;
+    const c = getAuto(lang, core);
+    if (c) return c;
+    if (!AR.test(en) && !/\p{L}/u.test(en)) return en;   /* رموز فقط مثل → */
+    queueAuto(lang, core, AR.test(en) ? core : en);
+    return en;   /* نعرض الإنجليزي لحد ما توصل الترجمة */
   }
 
   function translate(str) {
@@ -359,16 +391,17 @@
   }
 
   /* ---------- تطبيق على الصفحة ---------- */
-  const orig = new WeakMap();   /* النص الأصلي لكل عقدة */
-  const last = new WeakMap();   /* آخر ترجمة كتبناها (لتفادي التكرار) */
+  const orig = new WeakMap();
+  const last = new WeakMap();
   const ATTRS = ["placeholder", "aria-label", "title", "alt"];
-  let lang = "ar";
   let observer = null;
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT"]);
 
   function doText(n) {
     const cur = n.nodeValue;
     if (!AR.test(cur) || last.get(n) === cur) return;
+    const p = n.parentNode;
+    if (p && p.closest && p.closest(".lang-toggle")) return;   /* ما نترجمش قايمة اللغات */
     orig.set(n, cur);
     const out = translate(cur);
     last.set(n, out);
@@ -419,9 +452,8 @@
 
   const titleAr = document.title;
 
-  /* إعادة ترجمة الصفحة كلها (بعد وصول ترجمات الذكاء الاصطناعي) */
   function refreshAll() {
-    if (!observer) return;
+    if (!observer || lang === "ar") return;
     observer.disconnect();
     restore();
     apply(document.body);
@@ -430,17 +462,18 @@
   }
 
   function startObserver() {
-    if (observer) return;
-    observer = new MutationObserver(list => {
-      if (lang !== "en") return;
-      observer.disconnect();
-      for (const m of list) {
-        if (m.type === "childList") m.addedNodes.forEach(n => apply(n));
-        else if (m.type === "characterData") apply(m.target);
-        else if (m.type === "attributes") doAttrs(m.target);
-      }
-      observe();
-    });
+    if (!observer) {
+      observer = new MutationObserver(list => {
+        if (lang === "ar") return;
+        observer.disconnect();
+        for (const m of list) {
+          if (m.type === "childList") m.addedNodes.forEach(n => apply(n));
+          else if (m.type === "characterData") apply(m.target);
+          else if (m.type === "attributes") doAttrs(m.target);
+        }
+        observe();
+      });
+    }
     observe();
   }
   function observe() {
@@ -448,35 +481,52 @@
       attributes: true, attributeFilter: ATTRS });
   }
 
-  /* ---------- ستايل الاتجاه الإنجليزي ---------- */
-  const css = document.createElement("style");
-  css.textContent = [
-    'html[lang="en"] body{direction:ltr;text-align:left}',
-    /* الهيرو: يفضل النص على اليمين فوق التدرّج الكحلي */
-    'html[lang="en"] .hero{direction:rtl}',
-    'html[lang="en"] .hero-content{direction:ltr;text-align:left}',
-    'html[lang="en"] .announcement .msg{direction:ltr}',
-    'html[lang="en"] #sizeSearchInput{direction:ltr;text-align:left}',
-    'html[lang="en"] .az-panel,html[lang="en"] .az-input,html[lang="en"] .pwa-bar{direction:ltr}',
-    'html[lang="en"] .contact-txt strong{text-align:left}',
-    'html[lang="en"] .az-launcher::after{content:"Smart Assistant" !important}',
-    'html[lang="en"] .contact-strip .contact-cards>.contact-card:nth-child(n+4)::after{content:"Call" !important}',
-    'html[lang="en"] .manager-message{border-right:1px solid #263B50;border-left:3px solid var(--gold)}',
-    /* زر اللغة */
-    '.lang-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;',
-    'padding:4px 12px;border:1px solid #d6ad57;border-radius:8px;background:transparent;color:#d6ad57;',
+  /* ---------- ستايل اللغات غير العربية ---------- */
+  const UI = {
+    en: ["Smart Assistant", "Call"],
+    fr: ["Assistant intelligent", "Appeler"],
+    de: ["Intelligenter Assistent", "Anrufen"],
+    tr: ["Akıllı Asistan", "Ara"],
+    es: ["Asistente inteligente", "Llamar"],
+    zh: ["智能助手", "致电"]
+  };
+  const rules = [
+    'html:not([lang="ar"]) body{direction:ltr;text-align:left}',
+    'html:not([lang="ar"]) .hero{direction:rtl}',
+    'html:not([lang="ar"]) .hero-content{direction:ltr;text-align:left}',
+    'html:not([lang="ar"]) .announcement .msg{direction:ltr}',
+    'html:not([lang="ar"]) #sizeSearchInput{direction:ltr;text-align:left}',
+    'html:not([lang="ar"]) .az-panel,html:not([lang="ar"]) .az-input,html:not([lang="ar"]) .pwa-bar{direction:ltr}',
+    'html:not([lang="ar"]) .contact-txt strong{text-align:left}',
+    'html:not([lang="ar"]) .manager-message{border-right:1px solid #263B50;border-left:3px solid var(--gold)}',
+    'html[lang="zh"] body{font-family:"Cairo","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif}',
+    '.lang-toggle{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;',
+    'padding:4px 10px;border:1px solid #d6ad57;border-radius:8px;background:transparent;color:#d6ad57;',
     "font-family:'Cairo',Arial,sans-serif;font-size:13px;font-weight:800;line-height:1.6;transition:.25s;white-space:nowrap}",
     '.lang-toggle:hover{background:#d6ad57;color:#101C2C}',
-    '@media(max-width:800px){.lang-toggle{padding:4px 9px;font-size:12px}}'
-  ].join("\n");
+    '.lang-toggle:hover option{color:#F7D867}',
+    '.lang-toggle option{background:#101C2C;color:#F7D867}',
+    '@media(max-width:800px){.lang-toggle{padding:4px 6px;font-size:12px}}'
+  ];
+  Object.keys(UI).forEach(l => {
+    rules.push('html[lang="' + l + '"] .az-launcher::after{content:"' + UI[l][0] + '" !important}');
+    rules.push('html[lang="' + l + '"] .contact-strip .contact-cards>.contact-card:nth-child(n+4)::after{content:"' + UI[l][1] + '" !important}');
+  });
+  const css = document.createElement("style");
+  css.textContent = rules.join("\n");
   document.head.appendChild(css);
 
-  /* ---------- زر التبديل ---------- */
-  const btn = document.createElement("button");
-  btn.type = "button";
+  /* ---------- قائمة اختيار اللغة ---------- */
+  const btn = document.createElement("select");
   btn.className = "lang-toggle";
-  btn.setAttribute("aria-label", "Change language");
-  btn.addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+  btn.setAttribute("aria-label", "Language");
+  Object.keys(LANGS).forEach(c => {
+    const o = document.createElement("option");
+    o.value = c;
+    o.textContent = LANGS[c].name;
+    btn.appendChild(o);
+  });
+  btn.addEventListener("change", () => setLang(btn.value));
 
   function mountButton() {
     const box = document.querySelector(".header-actions") || document.querySelector(".site-header");
@@ -485,18 +535,18 @@
   }
 
   function setLang(next, silent) {
-    lang = next === "en" ? "en" : "ar";
+    lang = LANGS[next] ? next : "ar";
     const h = document.documentElement;
     h.lang = lang;
-    h.dir = lang === "en" ? "ltr" : "rtl";
-    btn.textContent = lang === "en" ? "عربي" : "EN";
+    h.dir = LANGS[lang].dir;
+    btn.value = lang;
     if (observer) observer.disconnect();
-    if (lang === "en") {
+    restore();   /* نرجع للعربي الأول، وبعدين نترجم للغة الجديدة */
+    if (lang !== "ar") {
       apply(document.body);
       document.title = translate(titleAr);
       startObserver();
     } else {
-      restore();
       document.title = titleAr;
     }
     if (!silent) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
@@ -508,8 +558,8 @@
     mountButton();
     let saved = "ar";
     try { saved = localStorage.getItem(KEY) || "ar"; } catch (e) {}
-    btn.textContent = "EN";
-    if (saved === "en") setLang("en", true);
+    btn.value = "ar";
+    if (LANGS[saved] && saved !== "ar") setLang(saved, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
