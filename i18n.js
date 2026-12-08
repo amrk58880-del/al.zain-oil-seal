@@ -259,7 +259,7 @@
 
    /* ---------- اللغات المدعومة ---------- */
   const LANGS = {
-    ar: { name: "العربية", dir: "rtl" },
+    ar: { name: "Arapic", dir: "rtl" },
     en: { name: "English",  dir: "ltr" },
     fr: { name: "Français", dir: "ltr" },
     de: { name: "Deutsch",  dir: "ltr" },
