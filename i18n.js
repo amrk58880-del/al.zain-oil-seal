@@ -257,9 +257,16 @@
     new RegExp("(?<![\\u0600-\\u06FF])" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\u0600-\\u06FF])", "g"), e
   ]).sort((x, y) => y[0].source.length - x[0].source.length);
 
+  /* يستبدل الكلمات العربية المعروفة (WORDS) بالإنجليزي داخل أي نص */
+  function words(core) {
+    let s = core;
+    for (const [re, e] of wordRes) s = s.replace(re, e);
+    return s;
+  }
+
    /* ---------- اللغات المدعومة ---------- */
   const LANGS = {
-    ar: { name: "Arapic", dir: "rtl" },
+    ar: { name: "العربية", dir: "rtl" },
     en: { name: "English",  dir: "ltr" },
     fr: { name: "Français", dir: "ltr" },
     de: { name: "Deutsch",  dir: "ltr" },
@@ -272,8 +279,9 @@
   /* ---------- ترجمة تلقائية بالذكاء الاصطناعي ---------- */
   const AUTO_URL = "/api/translate";
   const CACHE_KEY = "alzainAutoTr2";
-  const AUTO_BATCH = 40;
-  const AUTO_MAX = 450;   /* أقصى عدد نصوص جديدة في الزيارة الواحدة */
+  const AUTO_BATCH = 20;     /* حجم الدفعة (أصغر = أضمن للتركي والصيني) */
+  const AUTO_MAX = 1200;     /* أقصى عدد نصوص جديدة لكل لغة (مش للزيارة كلها) */
+  const AUTO_RETRIES = 3;    /* عدد محاولات الدفعة الفاشلة قبل ما نستسلم */
   let autoCache = {};
   try {
     autoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {};
@@ -283,7 +291,9 @@
 
   const autoPending = new Map();   /* key -> {lang, core, src} */
   const autoFailed = new Set();
-  let autoSent = 0, autoTimer = null, autoBusy = false;
+  const autoSentBy = {};           /* عدّاد منفصل لكل لغة */
+  const autoTries = new Map();     /* key -> عدد المحاولات الفاشلة */
+  let autoTimer = null, autoBusy = false;
   const ck = (l, core) => l + "|" + core;
   const getAuto = (l, core) => autoCache[l] && autoCache[l][core];
 
@@ -295,10 +305,22 @@
     const k = ck(l, core);
     if (getAuto(l, core) || autoFailed.has(k) || autoPending.has(k)) return;
     if (core.length > 300 || location.protocol === "file:") return;
-    if (autoSent + autoPending.size >= AUTO_MAX) return;
+    if ((autoSentBy[l] || 0) >= AUTO_MAX) return;
+    autoSentBy[l] = (autoSentBy[l] || 0) + 1;
     autoPending.set(k, { lang: l, core, src: src || core });
     clearTimeout(autoTimer);
     autoTimer = setTimeout(flushAuto, 500);
+  }
+
+  /* لو الدفعة فشلت: نرجّعها للطابور (لحد 3 محاولات) بدل ما نقفلها نهائيًا */
+  function failBatch(batch) {
+    batch.forEach(v => {
+      const k = ck(v.lang, v.core);
+      const n = (autoTries.get(k) || 0) + 1;
+      autoTries.set(k, n);
+      if (n >= AUTO_RETRIES) autoFailed.add(k);
+      else autoPending.set(k, v);
+    });
   }
 
   async function flushAuto() {
@@ -311,8 +333,7 @@
       if (batch.length >= AUTO_BATCH) break;
     }
     batch.forEach(v => autoPending.delete(ck(v.lang, v.core)));
-    autoSent += batch.length;
-    let changed = false;
+    let changed = false, failed = false;
     try {
       const res = await fetch(AUTO_URL, {
         method: "POST",
@@ -329,13 +350,11 @@
           } else autoFailed.add(ck(l, v.core));
         });
         saveAutoCache();
-      } else batch.forEach(v => autoFailed.add(ck(l, v.core)));
-    } catch (e) {
-      batch.forEach(v => autoFailed.add(ck(l, v.core)));
-    }
+      } else { failBatch(batch); failed = true; }
+    } catch (e) { failBatch(batch); failed = true; }
     autoBusy = false;
     if (changed && lang === l) refreshAll();
-    if (autoPending.size) autoTimer = setTimeout(flushAuto, 500);
+    if (autoPending.size) autoTimer = setTimeout(flushAuto, failed ? 3000 : 700);
   }
 
   /* ---------- الترجمة ---------- */
