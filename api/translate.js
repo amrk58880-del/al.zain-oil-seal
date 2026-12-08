@@ -144,7 +144,7 @@ module.exports = async function handler(req, res) {
     console.error("GEMINI_API_KEY is missing");
     return res.status(503).json({ error: "AI is not configured" });
   }
-
+let lastErr = "";
   for (const model of MODELS) {
     const { status, ok, data, aborted } = await tryModel(apiKey, model, texts, target);
 
@@ -172,9 +172,9 @@ module.exports = async function handler(req, res) {
     }
 
     console.error(`[${model}] failed:`, aborted ? "timeout" : status, data?.error?.message);
-
+lastErr = `${model}: ${aborted ? "timeout" : status} ${data?.error?.message || ""}`.slice(0, 250);
     if (status === 401 || status === 403) {
-      return res.status(503).json({ error: "Invalid AI key" });
+     return res.status(503).json({ error: "Translation service busy", detail: lastErr });
     }
   }
 
