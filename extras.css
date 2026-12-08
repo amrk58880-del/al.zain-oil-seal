@@ -1611,3 +1611,34 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   .contact-strip .contact-card .contact-cta { padding: 6px 12px; font-size: 12px; }
   .contact-strip .contact-card .contact-txt strong[dir="ltr"] { font-size: 16px; }
 }
+/* FIX v11 - تخفيف الغموق وإظهار البانر أكتر (كمبيوتر) */
+@media(min-width:801px){
+  /* 1) الصورة تملا الهيرو كله بدل contain */
+  .hero-banner-image{
+    object-fit:cover !important;
+    object-position:left center !important;
+  }
+
+  /* 2) التدرّج الأساسي: أخف وبيبدأ متأخر */
+  .hero-art.hero-products::after{
+    background:linear-gradient(90deg,
+      rgba(10,23,48,0) 0%,
+      rgba(10,23,48,0) 45%,
+      rgba(10,23,48,.35) 62%,
+      rgba(10,23,48,.6) 80%,
+      rgba(10,23,48,.7) 100%) !important;
+  }
+
+  /* 3) اللوح ورا النص: أخف وأضيق */
+  .hero-content::before{
+    left:-60px !important;
+    background:linear-gradient(270deg,
+      rgba(10,23,48,.55) 0%,
+      rgba(10,23,48,.4) 60%,
+      rgba(10,23,48,0) 100%) !important;
+  }
+
+  /* 4) نحافظ على قراءة النص بالظل */
+  .hero h1{text-shadow:0 4px 22px rgba(0,0,0,.85) !important}
+  .hero-description{text-shadow:0 2px 12px rgba(0,0,0,.85) !important}
+}
