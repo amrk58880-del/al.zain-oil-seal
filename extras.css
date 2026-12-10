@@ -1642,28 +1642,15 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   .hero h1{text-shadow:0 4px 22px rgba(0,0,0,.85) !important}
   .hero-description{text-shadow:0 2px 12px rgba(0,0,0,.85) !important}
 }
-/* أيقونات طرق الدفع */
 .payment-methods label{gap:10px}
 .payment-methods .pay-name{flex:1}
 
 .pay-ico{
-  flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;
-  border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0D1724;
+  flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;
+  border-radius:10px;background:#fff;border:1px solid #263B50;
+  overflow:hidden;font-size:20px;padding:4px;box-sizing:border-box;
 }
-.pay-ico svg{
-  width:22px;height:22px;fill:none;stroke:currentColor;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-}
+.pay-ico img{width:100%;height:100%;object-fit:contain;display:block}
 
-/* الألوان */
-.pay-cod {color:#4CAF50;border-color:rgba(76,175,80,.5)}
-.pay-vf  {color:#E60000;border-color:rgba(230,0,0,.6);background:#fff}
-.pay-vf .vf-q{stroke:#fff;stroke-width:2.4}
-.pay-ip  {color:#fff;border-color:rgba(124,58,237,.7);background:linear-gradient(135deg,#7C3AED,#4C1D95)}
-.pay-bank{color:#4FC3F7;border-color:rgba(79,195,247,.5)}
-
-/* لما الخيار يتحدد */
 .payment-methods label:has(input:checked) .pay-ico{box-shadow:0 0 0 2px var(--gold)}
-
-/* نخفي الدايرة الأصلية ونخلي الاختيار بالإطار الذهبي (اختياري) */
 .payment-methods input[type="radio"]{position:absolute;opacity:0;pointer-events:none}
