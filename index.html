@@ -311,16 +311,19 @@ html body .contact-strip .contact-cards>a[href^="tel:"]::after{background:var(--
     </section>
 <section class="media-section section-wrap" id="factory">
   <div class="media-frame">
-   <video autoplay muted loop playsinline preload="metadata">
-  <source src="./Al-Zain%20Oil%20Seal/image/intro.mp4" type="video/mp4">
-</video>
-<button type="button" class="sound-btn" aria-label="تشغيل الصوت">🔇</button>
+    <video class="lazy-video" muted loop playsinline preload="none"
+           poster="./Al-Zain%20Oil%20Seal/image/intro-poster.webp">
+      <source data-src="./Al-Zain%20Oil%20Seal/image/intro.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="sound-btn" aria-label="تشغيل الصوت">🔇</button>
   </div>
 </section>
-    <section class="media-section section-wrap" id="factory2">
+
+<section class="media-section section-wrap" id="factory2">
   <div class="media-frame">
-    <video class="auto-video" autoplay muted loop playsinline preload="metadata">
-      <source src="./Al-Zain%20Oil%20Seal/image/intro2.mp4" type="video/mp4">
+    <video class="lazy-video auto-video" muted loop playsinline preload="none"
+           poster="./Al-Zain%20Oil%20Seal/image/intro2-poster.webp">
+      <source data-src="./Al-Zain%20Oil%20Seal/image/intro2.mp4" type="video/mp4">
     </video>
     <button type="button" class="sound-btn" aria-label="تشغيل الصوت">🔇</button>
   </div>
@@ -493,6 +496,41 @@ html body .contact-strip .contact-cards>a[href^="tel:"]::after{background:var(--
       <span class="contact-cta">اتصال</span>
     </a>
   </div>
+      <div class="visit-box">
+  <div class="visit-info">
+    <div class="visit-card">
+      <span class="visit-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      </span>
+      <span class="contact-txt">
+        <small>عنوان الشركة</small>
+        <strong>الزين أويل سيل، برج نجوم الصفا، بجوار أسماك البلتاجي، طريق الأردنية، أول العاشر من رمضان، الشرقية </strong>
+      </span>
+    </div>
+
+    <div class="visit-card">
+      <span class="visit-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <span class="contact-txt">
+        <small>مواعيد العمل</small>
+        <strong>السبت – الخميس: 9 ص - 7 م</strong>
+        <strong class="visit-off">الجمعة: إجازة</strong>
+      </span>
+    </div>
+
+    <a class="btn btn-gold visit-btn" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=الزين+أويل+سيل+برج+نجوم+الصفا+طريق+الأردنية+العاشر+من+رمضان">
+      افتح الموقع في خرائط جوجل <span>←</span>
+    </a>
+  </div>
+
+  <div class="visit-map">
+    <iframe title="موقع AL ZAIN OIL SEAL على الخريطة" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+      src="https://www.google.com/maps?q=الزين+أويل+سيل+برج+نجوم+الصفا+طريق+الأردنية+العاشر+من+رمضان&output=embed"></iframe>
+  </div>
+</div>
 </section>
    </main>
 
@@ -586,5 +624,35 @@ html body .contact-strip .contact-cards>a[href^="tel:"]::after{background:var(--
       t();
     })();
   </script>
+  <script>
+/* تحميل الفيديو لما يظهر في الشاشة، وإيقافه لما يخرج منها */
+(function () {
+  var vids = document.querySelectorAll("video.lazy-video");
+  if (!vids.length) return;
+
+  function load(v) {
+    if (v.dataset.loaded) return;
+    v.querySelectorAll("source[data-src]").forEach(function (s) {
+      s.src = s.dataset.src; s.removeAttribute("data-src");
+    });
+    v.preload = "auto"; v.load(); v.dataset.loaded = "1";
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    vids.forEach(function (v) { load(v); v.play().catch(function () {}); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { load(v); v.play().catch(function () {}); }
+      else if (v.dataset.loaded) v.pause();
+    });
+  }, { rootMargin: "200px 0px", threshold: 0.15 });
+
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
 </body>
 </html>
