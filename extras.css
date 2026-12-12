@@ -1654,3 +1654,31 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
 
 .payment-methods label:has(input:checked) .pay-ico{box-shadow:0 0 0 2px var(--gold)}
 .payment-methods input[type="radio"]{position:absolute;opacity:0;pointer-events:none}
+/* ===== العنوان والخريطة ===== */
+.visit-box{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;
+  width:100%;max-width:1000px;margin:0 auto;text-align:right;
+}
+.visit-info{display:flex;flex-direction:column;gap:14px}
+.visit-card{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;
+  background:rgba(13,23,36,.85);border:1px solid #263B50;border-radius:14px;
+}
+.visit-ico{
+  flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(214,173,87,.12);border:1px solid var(--gold);color:var(--gold);
+}
+.visit-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visit-card .contact-txt{align-items:flex-start;gap:2px}
+.visit-card .contact-txt strong{font-size:15px;line-height:1.7}
+.visit-off{color:#f0a3a3 !important;font-size:13px !important}
+.visit-btn{margin-top:auto;min-height:48px}
+.visit-map{
+  min-height:320px;border:1px solid rgba(214,173,87,.4);border-radius:14px;overflow:hidden;background:#0D1724;
+}
+.visit-map iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
+
+@media(max-width:800px){
+  .visit-box{grid-template-columns:1fr}
+  .visit-map,.visit-map iframe{min-height:260px}
+}
