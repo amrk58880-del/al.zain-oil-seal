@@ -654,6 +654,26 @@ html body .contact-strip .contact-cards>a[href^="tel:"]::after{background:var(--
     vids.forEach(function (v) { io.observe(v); });
   })();
   </script>
+  <script>
+/* lazy تلقائي لأي صورة جديدة تحت أول شاشة (منتجات، كتالوجات...) */
+(function () {
+  function mark(img) {
+    if (img.closest(".hero, .site-header, .pwa-bar")) return;
+    if (!img.hasAttribute("loading")) img.loading = "lazy";
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
+  }
+  document.querySelectorAll("img").forEach(mark);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.tagName === "IMG") mark(n);
+        else n.querySelectorAll && n.querySelectorAll("img").forEach(mark);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
 </body>
