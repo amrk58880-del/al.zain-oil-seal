@@ -1682,3 +1682,32 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
   .visit-box{grid-template-columns:1fr}
   .visit-map,.visit-map iframe{min-height:260px}
 }
+/* ===== تظبيط شكل العنوان والخريطة ===== */
+.visit-box{gap:18px;align-items:stretch}
+.visit-info{gap:12px}
+
+/* كروت العنوان والمواعيد: خط أخف ومسافات أريح */
+.visit-card{padding:16px 20px;gap:16px}
+.visit-card .contact-txt{gap:4px}
+.visit-card .contact-txt small{font-size:12px;opacity:.8}
+.visit-card .contact-txt strong{font-size:14.5px;font-weight:700;line-height:1.9}
+.visit-card:hover{border-color:rgba(214,173,87,.6)}
+
+/* الزرار: نفس تدرج الذهبي بتاع باقي الموقع */
+.visit-btn{
+  min-height:54px;border:0;border-radius:12px;font-weight:900;font-size:15px;
+  background:linear-gradient(180deg,#F7D867,#E8B830) !important;color:#1a1200 !important;
+  box-shadow:0 6px 20px rgba(232,184,48,.3);
+}
+.visit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,184,48,.45)}
+
+/* الخريطة */
+.visit-map{min-height:360px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.visit-map iframe{min-height:360px}
+
+/* مسافة أوضح بين كروت الاتصال وقسم العنوان */
+.contact-strip .contact-cards{margin-bottom:6px}
+
+@media(max-width:800px){
+  .visit-map,.visit-map iframe{min-height:280px}
+}
