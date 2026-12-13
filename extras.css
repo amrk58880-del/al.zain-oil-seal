@@ -1784,3 +1784,6 @@ a.cx-tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 12
   .cx-calls{flex-direction:column}
   .cx-call{flex-basis:auto}
 }
+/* أيقونة جيميل الملونة */
+.cx-ico.cx-gmail{background:transparent;border:0;flex-basis:46px;width:46px;height:46px}
+.cx-ico svg.gm{width:44px;height:44px;fill:initial;stroke:none}
