@@ -1711,3 +1711,76 @@ html body .contact-strip .contact-cards .contact-gmail::after { background: #EA4
 @media(max-width:800px){
   .visit-map,.visit-map iframe{min-height:280px}
 }
+/* ===== قسم التواصل الجديد ===== */
+.cx{width:100%;max-width:1000px;margin:0 auto;display:grid;gap:12px;text-align:right}
+.cx-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+.cx-tile{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;
+  background:rgba(13,23,36,.85);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
+  border-radius:14px;transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+a.cx-tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.cx-top-align{align-items:flex-start}
+
+.cx-ico{
+  flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
+  color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
+}
+.cx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx-ico svg.fill{fill:currentColor;stroke:none}
+
+.cx-txt{display:flex;flex-direction:column;min-width:0;gap:2px}
+.cx-txt small{font-size:12px;color:var(--muted);line-height:1.5}
+.cx-txt strong{font-size:14.5px;color:#fff;line-height:1.8;overflow-wrap:anywhere}
+.cx-mail{font-size:12.5px !important;text-align:left}
+.cx-off{font-size:12.5px;color:#f0a3a3}
+
+/* كارت الأرقام */
+.cx-static{flex-wrap:wrap}
+.cx-calls{flex:1 1 320px;display:flex;gap:8px;flex-wrap:wrap}
+.cx-call{
+  flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 12px;border-radius:999px;direction:ltr;font-weight:800;font-size:15px;
+  color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);
+  transition:background .25s,color .25s,transform .25s;
+}
+.cx-call:hover{background:var(--c);color:#101C2C;transform:translateY(-2px)}
+
+/* العنوان والخريطة */
+.cx-visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px}
+.cx-info{display:flex;flex-direction:column;gap:10px}
+.cx-info .cx-static{flex-wrap:nowrap}
+
+.cx-status{
+  margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  font-size:12.5px;font-weight:800;color:#5DCAA5;
+}
+.cx-status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.cx-status.off{color:#f0a3a3}
+
+.cx-actions{display:flex;gap:8px;margin-top:auto}
+.cx-btn{
+  flex:1;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:12px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+  border:1px solid var(--gold);transition:transform .25s,box-shadow .25s,background .25s,color .25s;
+}
+.cx-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx-btn.primary{flex:1.4;border:0;color:#1a1200;background:linear-gradient(180deg,#F7D867,#E8B830);box-shadow:0 6px 20px rgba(232,184,48,.3)}
+.cx-btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,184,48,.45)}
+.cx-btn.ghost{background:transparent;color:var(--gold)}
+.cx-btn.ghost:hover{background:var(--gold);color:#101C2C}
+
+.cx-map{min-height:330px;border:1px solid rgba(214,173,87,.4);border-radius:14px;overflow:hidden;background:#0D1724;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cx-map iframe{display:block;width:100%;height:100%;min-height:330px;border:0}
+
+@media(max-width:900px){
+  .cx-top{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .cx-visit{grid-template-columns:1fr}
+  .cx-map,.cx-map iframe{min-height:270px}
+  .cx-calls{flex-direction:column}
+  .cx-call{flex-basis:auto}
+}
