@@ -45,7 +45,7 @@ const MODELS = [
 
 const ATTEMPT_TIMEOUT_MS = 15000;
 const MAX_ITEMS = 40;
-const MAX_LEN = 300;
+const MAX_LEN = 1200;
 
 function buildSystem(target) {
   return `
