@@ -176,6 +176,8 @@
  "م/ فريد أشرف": "Eng. Farid Ashraf",
  "المدير التنفيذي للشركه": "Chief Executive Officer",
  "م/ فريد أشرف - مدير الشركة": "Eng. Farid Ashraf - Company Manager",
+     "م/ حسين محمد": "Eng. Hussein Mohamed",
+ "الرئيس التنفيذي": "Chief Executive Officer",
  "هل تحتاج إلى مساعدة؟": "Need help?",
  "دعنا نساعدك في اختيار القطعة المناسبة.": "Let us help you choose the right part.",
  "البريد الإلكتروني": "Email",
