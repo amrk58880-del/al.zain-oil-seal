@@ -814,16 +814,12 @@ a.cx-tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 12
   }
   .back-to-top { transition: none; }
 }
-/* الشخص التاني في كلمة المدير: نفس مقاس بلوك فريد */
+/* كلمة الـ CEO: نفس تصميم بلوك فريد */
 .manager-section .manager-message + .manager-message{margin-top:22px}
-.manager-second .manager-signature{border-top:0;padding-top:0}
-.manager-second .manager-signature strong{font-size:19px}
-@media (max-width:700px){
-  .manager-second{grid-template-columns:1fr;gap:18px;padding:22px}
-}
+
 /* ===== اللقب الإنجليزي تحت المسمى الوظيفي ===== */
 .manager-signature .ceo-tag{
-  justify-self:start;          /* يتحاذى مع الاسم (يمين في العربي) */
+  justify-self:start;
   width:fit-content;
   display:inline-block;
   margin-top:8px;
