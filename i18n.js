@@ -310,7 +310,7 @@
   function queueAuto(l, core, src) {
     const k = ck(l, core);
     if (getAuto(l, core) || autoFailed.has(k) || autoPending.has(k)) return;
-    if (core.length > 300 || location.protocol === "file:") return;
+   if ((src || core).length > 1200 || location.protocol === "file:") return;
     if ((autoSentBy[l] || 0) >= AUTO_MAX) return;
     autoSentBy[l] = (autoSentBy[l] || 0) + 1;
     autoPending.set(k, { lang: l, core, src: src || core });
