@@ -294,7 +294,33 @@
     const old = JSON.parse(localStorage.getItem("alzainAutoTr1") || "null");
     if (old && !autoCache.en) autoCache.en = old;
   } catch (e) { autoCache = {}; }
-
+  /* ترجمات ثابتة للأسماء والألقاب (بتتغلّب على ترجمة الذكاء الاصطناعي) */
+  const PRESET = {
+    fr: {
+      "رئيس مجلس الإدارة": "Président du Conseil d'administration",
+      "الرئيس التنفيذي": "Directeur général (CEO)"
+    },
+    de: {
+      "رئيس مجلس الإدارة": "Vorsitzender des Verwaltungsrats",
+      "الرئيس التنفيذي": "Geschäftsführer (CEO)"
+    },
+    tr: {
+      "الرئيس التنفيذي": "Genel Müdür (CEO)"
+    },
+    es: {
+      "رئيس مجلس الإدارة": "Presidente del Consejo de Administración",
+      "الرئيس التنفيذي": "Director ejecutivo (CEO)"
+    },
+    zh: {
+      "رئيس مجلس الإدارة": "董事长",
+      "الرئيس التنفيذي": "首席执行官",
+      "م/ فريد أشرف": "法里德·阿什拉夫 工程师",
+      "م/ حسين محمد": "侯赛因·穆罕默德 工程师"
+    }
+  };
+  Object.keys(PRESET).forEach(function (l) {
+    autoCache[l] = Object.assign(autoCache[l] || {}, PRESET[l]);
+  });
   const autoPending = new Map();   /* key -> {lang, core, src} */
   const autoFailed = new Set();
   const autoSentBy = {};           /* عدّاد منفصل لكل لغة */
