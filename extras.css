@@ -821,3 +821,27 @@ a.cx-tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 12
 @media (max-width:700px){
   .manager-second{grid-template-columns:1fr;gap:18px;padding:22px}
 }
+/* ===== اللقب الإنجليزي تحت المسمى الوظيفي ===== */
+.manager-signature .ceo-tag{
+  justify-self:start;          /* يتحاذى مع الاسم (يمين في العربي) */
+  width:fit-content;
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 16px;
+  border:1px solid rgba(214,173,87,.55);
+  border-radius:999px;
+  background:rgba(214,173,87,.08);
+  color:var(--gold-light);
+  font:700 11.5px/1.6 Arial,sans-serif;
+  letter-spacing:1.2px;
+  direction:ltr;
+  white-space:nowrap;
+}
+
+/* مسافة أنضف بين الاسم والمسمى */
+.manager-signature{gap:6px}
+.manager-signature small{font-size:13px}
+
+@media(max-width:700px){
+  .manager-signature .ceo-tag{justify-self:center}
+}
