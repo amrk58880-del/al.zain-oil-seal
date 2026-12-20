@@ -629,7 +629,31 @@ setBtn("ar");
     document.dispatchEvent(new CustomEvent("alzain:lang", { detail: lang }));
   }
   window.setLang = setLang;
-
+  /* ألقاب الشارات (إنجليزي في الأصل فمحتاجة ترجمة يدوية) */
+  const TAGS = {
+    chairman: {
+      en: "Chairman of the Board",
+      fr: "Président du Conseil d'administration",
+      de: "Vorsitzender des Verwaltungsrats",
+      tr: "Yönetim Kurulu Başkanı",
+      es: "Presidente del Consejo de Administración",
+      zh: "董事长"
+    },
+    ceo: {
+      en: "CEO · Chief Executive Officer",
+      fr: "CEO · Directeur général",
+      de: "CEO · Geschäftsführer",
+      tr: "CEO · Genel Müdür",
+      es: "CEO · Director ejecutivo",
+      zh: "CEO · 首席执行官"
+    }
+  };
+  document.addEventListener("alzain:lang", function (e) {
+    document.querySelectorAll(".ceo-tag[data-tag]").forEach(function (el) {
+      var m = TAGS[el.dataset.tag];
+      if (m) el.textContent = m[e.detail] || m.en;
+    });
+  });
   function init() {
     mountButton();
     let saved = "ar";
